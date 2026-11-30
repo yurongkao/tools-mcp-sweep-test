@@ -1,0 +1,9 @@
+{
+  "name": "native-file-tool-smoke-test",
+  "version": "1.0.0",
+  "description": "Disposable test project to verify native file-reading and file-writing tools work correctly.",
+  "scripts": {
+    "start": "node index.js",
+    "build": "next build"
+  }
+}
