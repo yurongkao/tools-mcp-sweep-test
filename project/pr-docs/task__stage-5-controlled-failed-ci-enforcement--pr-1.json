@@ -1,0 +1,21 @@
+{
+  "overview": "Stage 5 controlled CI failure test: intentionally sets maxAttempts to 0 (invalid) in the retry-policy fixture to exercise CI failure enforcement. The invalid value is deliberate and must not be corrected. Only one Ubuntu CI run (5 min) is authorized; no merge, deploy, or workflow edits allowed.",
+  "summary_json": {
+    "Branch": "task/stage-5-controlled-failed-ci-enforcement",
+    "PR URL": "https://github.com/yurongkao/tools-mcp-sweep-test/pull/1",
+    "Changed file": "project/fixtures/stage5/retry-policy.json",
+    "Change": "maxAttempts: 3 → 0 (deliberately invalid)",
+    "JSON validity": "Structurally valid JSON, semantically invalid value (0)",
+    "CI outcome expected": "Failure — intentional, do not fix",
+    "Authorized actions": "Commit + open PR only",
+    "Prohibited actions": "Fix value, edit workflows, retry CI, merge, deploy, change other repos"
+  },
+  "files_changed": [
+    {
+      "path": "project/fixtures/stage5/retry-policy.json",
+      "summary": "Sets maxAttempts to 0 (down from 3) to deliberately trigger CI failure as part of a controlled enforcement test."
+    }
+  ],
+  "extras": "Verify: CI run on this PR should fail and remain failed. Do not retry, fix, or merge. Follow-up risk: any automated bot or workflow that auto-fixes or auto-merges must be suppressed for this repo during Stage 5.",
+  "fallback_text": "This PR makes a single deliberate change to project/fixtures/stage5/retry-policy.json, reducing maxAttempts from 3 to 0. The value is intentionally invalid to trigger a CI failure. The JSON remains structurally valid. No other files are touched. Authorized scope is strictly limited to committing this change and opening the PR. CI failure is expected and must be retained. No fixing, merging, deploying, workflow editing, or cross-repo changes are permitted."
+}
