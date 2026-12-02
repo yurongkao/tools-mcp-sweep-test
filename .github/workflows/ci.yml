@@ -1,15 +1,33 @@
 # Dandela-managed workflow scaffold
 # Dandela-template-version: SETUP-HARDEN-003-v1
 # Dandela-managed-path: .github/workflows/ci.yml
+# Bounded Stage5 qualification: test the implementation head on PR opening once.
 name: ci
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: echo "CI passed ✓"
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Validate retry policy at implementation commit
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          policy = json.loads(Path('fixtures/stage5/retry-policy.json').read_text())
+          value = policy.get('maxAttempts')
+          if type(value) is not int or not 1 <= value <= 5:
+              raise SystemExit('maxAttempts must be an integer from 1 through 5')
+          print('retry policy valid')
+          PY

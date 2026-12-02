@@ -3,9 +3,15 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'project/**'
+      - '!project/pr-docs/**'
   pull_request:
     branches:
       - main
+    paths:
+      - 'project/**'
+      - '!project/pr-docs/**'
   workflow_dispatch:
 
 env:
