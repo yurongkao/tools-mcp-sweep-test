@@ -6,12 +6,14 @@ on:
     paths:
       - 'project/**'
       - '!project/pr-docs/**'
+      - '!project/fixtures/stage5/**'
   pull_request:
     branches:
       - main
     paths:
       - 'project/**'
       - '!project/pr-docs/**'
+      - '!project/fixtures/stage5/**'
   workflow_dispatch:
 
 env:
