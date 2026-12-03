@@ -1,0 +1,21 @@
+{
+  "overview": "This PR adds a smoke-test artifact created by Cofabric's native file tools. It reads project/README.md and writes the first non-empty line of that file into project/native-tool-smoke.txt. No scaffold scripts were run and no other product files were modified.",
+  "summary_json": {
+    "Branch": "task/native-file-tool-smoke-test-2-3",
+    "PR": "https://github.com/yurongkao/tools-mcp-sweep-test/pull/3",
+    "Tool used (read)": "native read_file",
+    "Tool used (write)": "native write_file",
+    "Source file read": "project/README.md",
+    "Output file written": "project/native-tool-smoke.txt",
+    "Content written": "First non-empty line of README.md followed by a newline (30 chars total)",
+    "Breaking changes": "None"
+  },
+  "files_changed": [
+    {
+      "path": "project/native-tool-smoke.txt",
+      "summary": "New file created by native write_file containing the first non-empty line of project/README.md ('# Native File-Tool Smoke Test') as a smoke-test verification artifact."
+    }
+  ],
+  "extras": "Verify: confirm project/native-tool-smoke.txt contains exactly '# Native File-Tool Smoke Test\\n' and that no other files were added or modified in this PR.",
+  "fallback_text": "PR #3 on branch task/native-file-tool-smoke-test-2-3 is a native file-tool smoke test. Cofabric's native read_file tool read project/README.md and native write_file created project/native-tool-smoke.txt containing only the first non-empty line of that README ('# Native File-Tool Smoke Test') followed by a newline (30 chars). No scaffold scripts were executed and no other product files were changed. To verify, check that native-tool-smoke.txt has exactly that one line and nothing else was modified."
+}
