@@ -1,0 +1,58 @@
+{
+  "schema_version": "cofabric.skill.materialization-binding.v1",
+  "skill_frontmatter_id": "728cba8d-0c16-5d3f-aa02-5436e4b0ccb9",
+  "skill_version": "1.0.0",
+  "source_type": "human_curated",
+  "repo_skill_path": "skills/verify-before-use/SKILL.md",
+  "materialization_binding_path": "skills/verify-before-use/materialization.json",
+  "lifecycle_state": "repo_materialized",
+  "origin_event": {
+    "event_id": "project-skill:9d0cec3e39f986942bfd",
+    "event_type": "skill_proposal_generated",
+    "actor": "steward:860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "occurred_at": "2026-12-08T18:58:16.846Z"
+  },
+  "approval_review_event": {
+    "event_id": "9d0cec3e-39f9-5694-abfd-d25f0a29fa37",
+    "event_type": "skill_proposal_accepted",
+    "actor": "human_reviewer",
+    "occurred_at": "2026-12-08T19:12:10.501Z",
+    "reviewer_actor": "steward:860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "review_artifact": "project://8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a/skill-proposals/9d0cec3e-39f9-5694-abfd-d25f0a29fa37"
+  },
+  "materialization_review_event": {
+    "event_id": "6c56098a-6261-4796-acd7-4fb09d23eaf6",
+    "event_type": "repo_materialization_reviewed",
+    "actor_type": "human_reviewer",
+    "actor_user_id": "860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "reviewer_user_id": "860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "reviewer_actor": "steward:860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "review_artifact": "project://8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a/skills/728cba8d-0c16-5d3f-aa02-5436e4b0ccb9/materializations/6c56098a-6261-4796-acd7-4fb09d23eaf6",
+    "occurred_at": "2026-12-08T19:36:59.582Z",
+    "reason": "Materialize only the accepted verify-before-use procedure for separate repository review. Preserve the actual low-confidence and functional-evidence limitations; this action creates a review PR and does not merge, activate, dispatch or authorize runtime use.",
+    "metadata": {
+      "proposal_queue_item_id": "9d0cec3e-39f9-5694-abfd-d25f0a29fa37",
+      "proposal_id": "project-skill:9d0cec3e39f986942bfd",
+      "repository_target": {
+        "owner": "yurongkao",
+        "repo": "tools-mcp-sweep-test"
+      }
+    }
+  },
+  "manifest_binding": {
+    "manifest_path": "cofabric.instance.json",
+    "manifest_skill_id": "verify-before-use",
+    "manifest_skill_version": "1.0.0",
+    "manifest_skill_path": "skills/verify-before-use/SKILL.md",
+    "manifest_sha256": "123dc4fbeafe9d01230359ca824c881e715b25260f73aa28bec191b1b0f5a796"
+  },
+  "runtime_activation": {
+    "state": "not_requested",
+    "requires_separate_review": true
+  },
+  "failure_policy": {
+    "materialization_attempt_recorded_before_repo_pr": true,
+    "repo_pr_failure_records_failed_attempt": true,
+    "final_db_failure_records_failed_attempt_without_activation": true
+  }
+}
