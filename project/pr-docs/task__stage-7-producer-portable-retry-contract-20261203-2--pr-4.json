@@ -1,0 +1,44 @@
+{
+  "overview": "Stage 7 ships a v1 portable exponential-backoff retry-policy contract under project/contracts/portable-retry-policy/v1/. It adds four contract files (schema, example, conformance vectors, verifier) plus a PR-docs entry. The verifier uses only Node built-ins and enforces both JSON Schema rules and the cross-field maxDelayMs >= baseDelayMs constraint programmatically.",
+  "summary_json": {
+    "Contract path": "project/contracts/portable-retry-policy/v1/",
+    "schemaVersion constant": "portable-retry-policy/v1",
+    "maxAttempts range": "integer 1–5 (includes initial attempt)",
+    "baseDelayMs / maxDelayMs range": "integer 0–60000",
+    "Cross-field constraint": "maxDelayMs >= baseDelayMs; enforced in verify.js, not in schema",
+    "Delay formula": "min(maxDelayMs, baseDelayMs * 2^(i-1)) for retry i in 1..maxAttempts-1",
+    "Required conformance vectors": "3/100/800=>[100,200]; 1/any=>[];5/100/250=>[100,200,250,250]; zero-delay",
+    "Verifier runtime": "Node.js built-ins only (fs, path)",
+    "Preserved files": "project/fixtures/stage5/retry-policy.json untouched",
+    "PR docs location": "project/pr-docs/stage7-producer-portable-retry-contract.md",
+    "CI budget": "One Ubuntu run, 5-minute cap, no retry"
+  },
+  "files_changed": [
+    {
+      "path": "project/contracts/portable-retry-policy/v1/README.md",
+      "summary": "Human-readable documentation of all four fields, the maxDelayMs >= baseDelayMs constraint, the delay formula, and conformance vectors."
+    },
+    {
+      "path": "project/contracts/portable-retry-policy/v1/conformance-vectors.json",
+      "summary": "Required valid and invalid test vectors covering all specified scenarios including fractional, out-of-range, missing/unknown fields, and cap-below-base rejections."
+    },
+    {
+      "path": "project/contracts/portable-retry-policy/v1/policy-example.json",
+      "summary": "Canonical example policy object (maxAttempts=3, baseDelayMs=100, maxDelayMs=800) used as the reference instance in verifier checks."
+    },
+    {
+      "path": "project/contracts/portable-retry-policy/v1/schema.json",
+      "summary": "Strict JSON Schema draft-07 requiring all four fields with no additionalProperties; cross-field constraint noted in description but delegated to verifier."
+    },
+    {
+      "path": "project/contracts/portable-retry-policy/v1/verify.js",
+      "summary": "Node built-ins-only verifier that validates the example policy, runs all conformance vectors, and checks delay sequence correctness."
+    },
+    {
+      "path": "project/pr-docs/stage7-producer-portable-retry-contract.md",
+      "summary": "Native PR documentation summarising the four added files, verifier behaviour, and stage rationale."
+    }
+  ],
+  "extras": "Verify by running `node project/contracts/portable-retry-policy/v1/verify.js` with no dependencies installed; it must exit 0. Confirm project/fixtures/stage5/retry-policy.json is unmodified. Follow-up risk: consumers must handle the maxDelayMs >= baseDelayMs invariant themselves if they skip the verifier.",
+  "fallback_text": "Stage 7 adds a v1 portable retry-policy contract at project/contracts/portable-retry-policy/v1/. Four files are introduced: schema.json (strict draft-07, four required fields, additionalProperties false), policy-example.json (maxAttempts=3/baseDelayMs=100/maxDelayMs=800), conformance-vectors.json (valid and invalid vectors covering all mandated scenarios), and verify.js (Node built-ins only, validates schema + cross-field constraint + delay sequence). The cross-field rule maxDelayMs >= baseDelayMs cannot be expressed in standard JSON Schema and is enforced solely in verify.js. Delay formula is min(maxDelayMs, baseDelayMs*2^(i-1)) for each retry index i. A PR-docs markdown file is added under project/pr-docs/. All existing fixtures and configuration are untouched. One Ubuntu CI run capped at five minutes is authorised; no merge, retry, or dependency installation."
+}

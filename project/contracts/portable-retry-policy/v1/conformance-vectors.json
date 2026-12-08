@@ -1,0 +1,118 @@
+{
+  "valid": [
+    {
+      "label": "3-attempts-base100-cap800",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 3,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800
+      },
+      "expectedDelays": [100, 200]
+    },
+    {
+      "label": "1-attempt-no-retries",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 1,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800
+      },
+      "expectedDelays": []
+    },
+    {
+      "label": "5-attempts-base100-cap250",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 5,
+        "baseDelayMs": 100,
+        "maxDelayMs": 250
+      },
+      "expectedDelays": [100, 200, 250, 250]
+    },
+    {
+      "label": "zero-delay",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 3,
+        "baseDelayMs": 0,
+        "maxDelayMs": 0
+      },
+      "expectedDelays": [0, 0]
+    }
+  ],
+  "invalid": [
+    {
+      "label": "fractional-maxAttempts",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 2.5,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800
+      }
+    },
+    {
+      "label": "out-of-range-maxAttempts-zero",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 0,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800
+      }
+    },
+    {
+      "label": "out-of-range-maxAttempts-six",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 6,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800
+      }
+    },
+    {
+      "label": "out-of-range-baseDelayMs-negative",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 3,
+        "baseDelayMs": -1,
+        "maxDelayMs": 800
+      }
+    },
+    {
+      "label": "out-of-range-maxDelayMs-over",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 3,
+        "baseDelayMs": 100,
+        "maxDelayMs": 60001
+      }
+    },
+    {
+      "label": "missing-field",
+      "policy": {
+        "maxAttempts": 3,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800
+      }
+    },
+    {
+      "label": "unknown-field",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 3,
+        "baseDelayMs": 100,
+        "maxDelayMs": 800,
+        "retryOnStatus": [500, 503]
+      }
+    },
+    {
+      "label": "cap-below-base",
+      "policy": {
+        "schemaVersion": "portable-retry-policy/v1",
+        "maxAttempts": 3,
+        "baseDelayMs": 500,
+        "maxDelayMs": 100
+      }
+    }
+  ]
+}
