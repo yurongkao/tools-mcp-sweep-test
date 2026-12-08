@@ -1,0 +1,20 @@
+{
+  "overview": "This PR implements Stage 5 controlled failed-CI enforcement by intentionally setting maxAttempts to 0 in the retry-policy.json fixture. The change is authorized as a negative CI test in this repository only. CI is expected to fail; the invalid value must not be fixed.",
+  "summary_json": {
+    "Branch": "task/stage-5-controlled-failed-ci-enforcement-v2",
+    "Baseline commit": "be444b2c416a47cd894de8e8473152301f9576b4",
+    "File modified": "project/fixtures/stage5/retry-policy.json",
+    "Change": "maxAttempts: 3 → 0",
+    "CI outcome": "Intentionally failing — do not retry, fix, or merge",
+    "Authorized CI run": "One additional five-minute Ubuntu CI run",
+    "Breaking change": "Invalid maxAttempts value (0) is deliberate; must be preserved"
+  },
+  "files_changed": [
+    {
+      "path": "project/fixtures/stage5/retry-policy.json",
+      "summary": "maxAttempts changed from 3 to 0 to trigger a controlled CI failure as authorized by the stage 5 test protocol."
+    }
+  ],
+  "extras": "Verify: confirm file reads exactly {\"maxAttempts\": 0} and no other files were modified. Do not fix the value, edit workflows, retry CI, merge, deploy, or touch other repositories. PR #1 must remain intact.",
+  "fallback_text": "PR #2 on branch task/stage-5-controlled-failed-ci-enforcement-v2 makes a single authorized change to project/fixtures/stage5/retry-policy.json, setting maxAttempts from 3 to 0. This is a deliberate negative CI test; CI failure is expected and must not be remediated. No other files were changed. The invalid value must be preserved as-is, and this PR must not be merged or deployed."
+}
