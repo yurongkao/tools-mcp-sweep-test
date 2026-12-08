@@ -164,6 +164,11 @@ check(
 // ---------------------------------------------------------------------------
 // Dynamically import consumer module (after file integrity confirmed)
 // ---------------------------------------------------------------------------
+if (failCount > 0) {
+  console.error('INTEGRITY_REJECTED_BEFORE_IMPORT');
+  process.exit(1);
+}
+
 const { createschedule, validateSnapshot } = await import('./consumer.mjs');
 
 // ---------------------------------------------------------------------------
@@ -214,6 +219,11 @@ for (let idx = 0; idx < EMBEDDED_SOURCES.length; idx++) {
 // VALID PRODUCER VECTORS (valid=4)
 // ---------------------------------------------------------------------------
 const vectorsDecoded = Buffer.from(snapshot.sources[1].content, 'base64');
+if (failCount > 0) {
+  console.error('INTEGRITY_REJECTED_BEFORE_VECTOR_PARSE');
+  process.exit(1);
+}
+
 const vectors = JSON.parse(vectorsDecoded.toString('utf8'));
 
 let validCount = 0;

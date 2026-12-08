@@ -163,3 +163,10 @@ not a substitute for roundtrip verifier execution.
   existing producer PRs are untouched.
 - This task is useful A→B→A connected evidence, not automatic proof of all
   Stage 7 or broader DFRA requirements.
+
+
+## Integrity-boundary review follow-up
+
+Independent Mac verification of implementation e91948f5307767df701b31c955038a4ce3ab8f59 passed the 22 pinned roundtrip checks. Two additional disposable-copy probes reproduced that the original verifier continued importing or parsing after an integrity failure. Those original results remain retained.
+
+This narrow operator repair adds explicit rejection gates before the consumer module import and before producer-vector JSON parsing. It preserves the exact B module, snapshot, scheduling semantics, conformance vectors, six causal tamper checks, and existing CI workflow. It introduces no automatic retry. Qualification of this candidate is separate from the original worker execution and CI result; no candidate pass is claimed by this source change.
