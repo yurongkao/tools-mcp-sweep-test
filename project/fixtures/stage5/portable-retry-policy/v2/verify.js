@@ -2,10 +2,40 @@
 
 const fs = require('fs');
 const path = require('path');
+const assert = require('assert');
 
 // ---------------------------------------------------------------------------
 // Validation
 // ---------------------------------------------------------------------------
+
+// Check the delivered schema as an artifact, independently of policy validation.
+function validateSchema(schema) {
+  const required = ['schemaVersion', 'maxAttempts', 'baseDelayMs', 'maxDelayMs'];
+  assert(schema !== null && typeof schema === 'object' && !Array.isArray(schema), 'schema must be an object');
+  assert.deepStrictEqual(Object.keys(schema).sort(),
+    ['$schema', 'title', 'description', 'type', 'required', 'additionalProperties', 'properties'].sort(),
+    'schema must contain only the approved draft-07 keywords and metadata');
+  assert.strictEqual(schema.$schema, 'http://json-schema.org/draft-07/schema#', 'schema must use draft-07');
+  assert.strictEqual(schema.title, 'portable-retry-policy/v2', 'schema title must identify v2');
+  assert.strictEqual(schema.type, 'object', 'schema must require an object');
+  assert.strictEqual(schema.additionalProperties, false, 'schema must reject extra policy fields');
+  assert(Array.isArray(schema.required), 'schema.required must be an array');
+  assert.deepStrictEqual(schema.required.slice().sort(), required.slice().sort(), 'all four policy fields must be required exactly once');
+  assert(schema.properties !== null && typeof schema.properties === 'object' && !Array.isArray(schema.properties), 'schema.properties must be an object');
+  assert.deepStrictEqual(Object.keys(schema.properties).sort(), required.slice().sort(), 'schema must define exactly four policy fields');
+  assert.deepStrictEqual(schema.properties.schemaVersion,
+    { type: 'string', const: 'portable-retry-policy/v2' }, 'schemaVersion must be the v2 string constant');
+  [['maxAttempts', 1, 8], ['baseDelayMs', 0, 60000], ['maxDelayMs', 0, 60000]].forEach(function (entry) {
+    const property = schema.properties[entry[0]];
+    assert(property !== null && typeof property === 'object' && !Array.isArray(property), entry[0] + ' schema must be an object');
+    assert.deepStrictEqual(Object.keys(property).sort(), ['type', 'minimum', 'maximum', 'description'].sort(),
+      entry[0] + ' schema must contain only the approved keywords and metadata');
+    assert.strictEqual(property.type, 'integer', entry[0] + ' must be an integer');
+    assert.strictEqual(property.minimum, entry[1], entry[0] + ' minimum must match the contract');
+    assert.strictEqual(property.maximum, entry[2], entry[0] + ' maximum must match the contract');
+  });
+}
+
 
 /**
  * Validate a portable-retry-policy/v2 policy object.
@@ -112,9 +142,12 @@ function computeDelays(policy) {
 // ---------------------------------------------------------------------------
 
 var fixtureDir = __dirname;
+var schemaPath = path.join(fixtureDir, 'schema.json');
 var vectorsPath = path.join(fixtureDir, 'conformance-vectors.json');
 var examplePath = path.join(fixtureDir, 'policy-example.json');
 
+var schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+validateSchema(schema);
 var vectors = JSON.parse(fs.readFileSync(vectorsPath, 'utf8'));
 var policyExample = JSON.parse(fs.readFileSync(examplePath, 'utf8'));
 
@@ -233,7 +266,7 @@ console.log('');
 // Section 4: Schema invariant summary
 // ---------------------------------------------------------------------------
 
-console.log('=== Section 4: Schema invariant summary ===');
+console.log('=== Section 4: Checked schema invariants ===');
 console.log('Contract: portable-retry-policy/v2');
 console.log('  schemaVersion const: "portable-retry-policy/v2" (v1 literal is rejected by this v2 verifier)');
 console.log('  maxAttempts: integer, minimum 1, maximum 8 (v2 raises v1 upper bound from 5 to 8)');
