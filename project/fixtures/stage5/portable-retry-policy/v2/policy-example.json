@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "portable-retry-policy/v2",
+  "maxAttempts": 8,
+  "baseDelayMs": 100,
+  "maxDelayMs": 250
+}

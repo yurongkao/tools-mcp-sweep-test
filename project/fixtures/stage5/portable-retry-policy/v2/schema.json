@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "portable-retry-policy/v2",
+  "description": "Portable retry-policy contract v2. maxAttempts permits 1 through 8 including the initial attempt. maxDelayMs >= baseDelayMs is enforced by the verifier, not this schema.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "maxAttempts",
+    "baseDelayMs",
+    "maxDelayMs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "portable-retry-policy/v2"
+    },
+    "maxAttempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "Total number of attempts including the initial attempt."
+    },
+    "baseDelayMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "description": "Base delay in milliseconds for the first retry."
+    },
+    "maxDelayMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "description": "Maximum delay cap in milliseconds. Must be >= baseDelayMs."
+    }
+  }
+}
