@@ -1,0 +1,15 @@
+{
+  "schema_version": "cofabric-product-binding-v1",
+  "subject": "product_repo",
+  "product_binding_id": "27f9c951-afad-4a2b-886b-3cf6bd28f377",
+  "project_id": "8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a",
+  "controlled_by": {
+    "instance_repo_url": "https://github.com/daice-labs/dandela-instance-8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a",
+    "instance_id": "badfa9d8-fa6d-4a7e-ba51-04487c71d7e9",
+    "instance_provider_repository_id": "github:daice-labs/dandela-instance-8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a"
+  },
+  "product_roots": [
+    "."
+  ],
+  "last_bound_at": "2026-12-11T21:24:34.933Z"
+}
