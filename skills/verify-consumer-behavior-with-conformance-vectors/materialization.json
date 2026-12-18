@@ -1,0 +1,58 @@
+{
+  "schema_version": "cofabric.skill.materialization-binding.v1",
+  "skill_frontmatter_id": "1e5f40e1-4e18-586f-b474-d5c2ba333019",
+  "skill_version": "1.0.0",
+  "source_type": "human_curated",
+  "repo_skill_path": "skills/verify-consumer-behavior-with-conformance-vectors/SKILL.md",
+  "materialization_binding_path": "skills/verify-consumer-behavior-with-conformance-vectors/materialization.json",
+  "lifecycle_state": "repo_materialized",
+  "origin_event": {
+    "event_id": "project-skill:1e5f40e14e18186ff474",
+    "event_type": "skill_proposal_generated",
+    "actor": "steward:860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "occurred_at": "2026-12-17T21:07:17.828Z"
+  },
+  "approval_review_event": {
+    "event_id": "1e5f40e1-4e18-586f-b474-d5c2ba333019",
+    "event_type": "skill_proposal_accepted",
+    "actor": "human_reviewer",
+    "occurred_at": "2026-12-18T02:07:44.562+00:00",
+    "reviewer_actor": "steward:860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "review_artifact": "project://8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a/skill-proposals/1e5f40e1-4e18-586f-b474-d5c2ba333019"
+  },
+  "materialization_review_event": {
+    "event_id": "a0da88cf-95bf-4b12-a708-441841c2f449",
+    "event_type": "repo_materialization_reviewed",
+    "actor_type": "human_reviewer",
+    "actor_user_id": "860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "reviewer_user_id": "860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "reviewer_actor": "steward:860db0ac-4dfd-4101-a602-ea3f575be95a",
+    "review_artifact": "project://8c2baaf5-d0ee-48fe-84e7-e6a75fb14b6a/skills/1e5f40e1-4e18-586f-b474-d5c2ba333019/materializations/a0da88cf-95bf-4b12-a708-441841c2f449",
+    "occurred_at": "2026-12-18T02:08:42.941Z",
+    "reason": "Materialize the separately accepted, reviewed project-local skill as a repository pull request.",
+    "metadata": {
+      "proposal_queue_item_id": "1e5f40e1-4e18-586f-b474-d5c2ba333019",
+      "proposal_id": "project-skill:1e5f40e14e18186ff474",
+      "repository_target": {
+        "owner": "yurongkao",
+        "repo": "tools-mcp-sweep-test"
+      }
+    }
+  },
+  "manifest_binding": {
+    "manifest_path": "cofabric.instance.json",
+    "manifest_skill_id": "verify-consumer-behavior-with-conformance-vectors",
+    "manifest_skill_version": "1.0.0",
+    "manifest_skill_path": "skills/verify-consumer-behavior-with-conformance-vectors/SKILL.md",
+    "manifest_sha256": "123dc4fbeafe9d01230359ca824c881e715b25260f73aa28bec191b1b0f5a796"
+  },
+  "runtime_activation": {
+    "state": "not_requested",
+    "requires_separate_review": true
+  },
+  "failure_policy": {
+    "materialization_attempt_recorded_before_repo_pr": true,
+    "repo_pr_failure_records_failed_attempt": true,
+    "final_db_failure_records_failed_attempt_without_activation": true
+  }
+}
